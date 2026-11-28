@@ -1,0 +1,735 @@
+<!DOCTYPE html><html lang='pt-BR'><head><meta charset='utf-8'><title>BLACKOUT — Banco de Questões</title><style>body{font-family:Georgia,'DejaVu Serif',serif;font-size:11pt;line-height:1.45;color:#111;margin:0}
+h1{font-size:22pt;margin:0 0 6pt;color:#3a1262}h2{font-size:14pt;margin:18pt 0 6pt;color:#3a1262;border-bottom:1px solid #c9b8e8;padding-bottom:3pt;page-break-after:avoid}
+p{margin:3pt 0}p+p{margin-top:2pt}ul{margin:4pt 0 8pt 16pt;padding:0}li{margin:2pt 0}
+table{border-collapse:collapse;margin:8pt 0;font-size:10pt}th,td{border:1px solid #bbb;padding:3pt 7pt;text-align:left}th{background:#ece4f8}
+p b{color:#1a0630}@page{size:A4;margin:18mm 16mm}
+.q{page-break-inside:avoid;margin:8pt 0 10pt;padding:6pt 8pt;border-left:3px solid #c9b8e8}</style></head><body><h1>BLACKOUT — Banco de Questões (v76)</h1>
+
+<p><b>Disciplina:</b> Matemática Discreta · <b>Tema:</b> Análise Combinatória · <b>Projeto 2</b></p>
+<p><b>Autores:</b> Lucas Oguido e Luisa Lulu — Ciência de Dados e IA, UTFPR Londrina</p>
+
+<h2>Como o banco funciona no jogo</h2>
+
+<ul><li>5 fases, com <b>1-2-2-3-4 acertos</b> necessários (12 no total). Cada acerto retoma um aparelho e revela um dígito da senha da porta (o último algarismo da resposta).</li>
+<li>Cada fase tem um banco de <b>20 questões</b>. A questão é sorteada entre as ainda não usadas na fase; só há repetição depois que as 20 forem usadas.</li>
+<li>Ao errar, o jogador vê a resposta certa com a resolução e recebe outra questão; os acertos anteriores são mantidos. Cada erro soma +5% ao upload da AURORA (condição de derrota: upload 100%).</li>
+<li>As alternativas erradas foram construídas a partir de erros comuns (somar em vez de multiplicar, usar arranjo onde é combinação, esquecer a repetição etc.).</li>
+<li>Verificação (<code>scripts/verificar_banco.js</code>): as 100 resoluções fecham no mesmo valor da resposta gravada; 75 questões são ainda conferidas por enumeração completa dos casos (força bruta) e as 25 restantes são produtos diretos do PFC já explícitos na resolução.</li>
+</ul>
+<table><tr><th>Fase</th><th>Setor</th><th>Nível</th><th>Conteúdo</th><th>Acertos</th></tr>
+<tr><td>1</td><td>ESCRITÓRIO</td><td>FÁCIL</td><td>Princípio Fundamental da Contagem</td><td>1</td></tr>
+<tr><td>2</td><td>RH E COPA</td><td>BÁSICO</td><td>Permutação simples e arranjo simples</td><td>2</td></tr>
+<tr><td>3</td><td>SALA DE REUNIÕES</td><td>INTERMEDIÁRIO</td><td>Combinação simples e permutação com repetição</td><td>2</td></tr>
+<tr><td>4</td><td>CENTRAL DE SEGURANÇA</td><td>AVANÇADO</td><td>Problemas com restrições</td><td>3</td></tr>
+<tr><td>5</td><td>NÚCLEO AURORA</td><td>DIFÍCIL</td><td>Integração de conceitos</td><td>4</td></tr>
+</table>
+<h2>Fase 1 — ESCRITÓRIO — FÁCIL: Princípio Fundamental da Contagem</h2>
+
+<div class="q"><p><b>1.01</b> <i>(aparelho: COMPUTADOR DA SUA MESA)</i></p>
+<p>A AURORA trocou o PIN de bloqueio do seu computador: 3 dígitos de 0 a 9, que podem se repetir. Quantos PINs diferentes ela pode ter escolhido?</p>
+
+<p>Alternativas: 30 · 720 · 999 · <b>1.000</b></p>
+<p><b>Resposta: 1.000</b> (dígito da senha: 0)</p>
+<p>Resolução: São 3 etapas (1º, 2º e 3º dígito), cada uma com 10 opções, porque os dígitos podem se repetir. PFC: 10 · 10 · 10 = 1000.</p>
+
+</div><div class="q"><p><b>1.02</b> <i>(aparelho: COMPUTADOR DA SUA MESA)</i></p>
+<p>O login do seu computador agora usa 2 letras DIFERENTES escolhidas entre A, B, C, D, E e F, e a ordem importa (AB é diferente de BA). Quantos logins existem?</p>
+
+<p>Alternativas: 12 · 15 · <b>30</b> · 36</p>
+<p><b>Resposta: 30</b> (dígito da senha: 0)</p>
+<p>Resolução: 1ª letra: 6 opções. 2ª letra: 5 opções (não pode repetir a 1ª). PFC: 6 · 5 = 30.</p>
+
+</div><div class="q"><p><b>1.03</b> <i>(aparelho: COMPUTADOR DA SUA MESA)</i></p>
+<p>Para restaurar o sistema, a tela pede que você escolha 1 de 3 pontos de restauração, 1 de 2 discos e 1 de 3 modos de inicialização. Quantas combinações de escolha existem?</p>
+
+<p>Alternativas: 8 · 9 · 12 · <b>18</b></p>
+<p><b>Resposta: 18</b> (dígito da senha: 8)</p>
+<p>Resolução: Três escolhas independentes, feitas uma após a outra. PFC: 3 · 2 · 3 = 18.</p>
+
+</div><div class="q"><p><b>1.04</b> <i>(aparelho: sala em geral)</i></p>
+<p>O mapa do andar aberto na sua tela mostra 3 corredores e, em cada corredor, 4 portas de serviço. Para fugir, você escolhe 1 corredor e depois 1 porta dele. Quantas rotas existem?</p>
+
+<p>Alternativas: 7 · <b>12</b> · 16 · 24</p>
+<p><b>Resposta: 12</b> (dígito da senha: 2)</p>
+<p>Resolução: Etapa 1: corredor (3 opções). Etapa 2: porta desse corredor (4 opções). PFC: 3 · 4 = 12. (Somar, 3 + 4 = 7, seria o erro comum.)</p>
+
+</div><div class="q"><p><b>1.05</b> <i>(aparelho: COMPUTADOR DA SUA MESA)</i></p>
+<p>O sistema de crachás aberto no seu computador gera códigos com 1 letra (A, B, C ou D) seguida de 1 algarismo de 1 a 5. Quantos códigos diferentes existem?</p>
+
+<p>Alternativas: 9 · 16 · <b>20</b> · 25</p>
+<p><b>Resposta: 20</b> (dígito da senha: 0)</p>
+<p>Resolução: Letra: 4 opções. Algarismo: 5 opções. PFC: 4 · 5 = 20.</p>
+
+</div><div class="q"><p><b>1.06</b> <i>(aparelho: sala em geral)</i></p>
+<p>Os ramais internos do escritório têm 2 algarismos e vão de 10 a 99. Quantos ramais diferentes a AURORA precisa bloquear?</p>
+
+<p>Alternativas: 81 · <b>90</b> · 99 · 100</p>
+<p><b>Resposta: 90</b> (dígito da senha: 0)</p>
+<p>Resolução: Dezena: 9 opções (1 a 9, não pode ser 0). Unidade: 10 opções (0 a 9). PFC: 9 · 10 = 90.</p>
+
+</div><div class="q"><p><b>1.07</b> <i>(aparelho: COMPUTADOR DA SUA MESA)</i></p>
+<p>A AURORA travou o cofre digital da sua gaveta com um código de 4 posições. Cada posição só pode ser 0 ou 1. Quantos códigos ela pode ter usado?</p>
+
+<p>Alternativas: 4 · 8 · <b>16</b> · 24</p>
+<p><b>Resposta: 16</b> (dígito da senha: 6)</p>
+<p>Resolução: Cada uma das 4 posições tem 2 opções. PFC: 2 · 2 · 2 · 2 = 16.</p>
+
+</div><div class="q"><p><b>1.08</b> <i>(aparelho: sala em geral)</i></p>
+<p>As etiquetas de patrimônio dos computadores têm 2 letras (entre as 26 do alfabeto, podendo repetir) seguidas de 1 algarismo de 0 a 9. Quantas etiquetas diferentes são possíveis?</p>
+
+<p>Alternativas: 676 · 2.600 · 6.500 · <b>6.760</b></p>
+<p><b>Resposta: 6.760</b> (dígito da senha: 0)</p>
+<p>Resolução: Letra: 26 opções. Letra: 26 opções (pode repetir). Algarismo: 10 opções. PFC: 26 · 26 · 10 = 6760.</p>
+
+</div><div class="q"><p><b>1.09</b> <i>(aparelho: COMPUTADOR DA SUA MESA)</i></p>
+<p>A AURORA bloqueou no seu computador todos os números de 3 algarismos formados só por algarismos ÍMPARES e sem repetição (como 135 ou 917). Quantos números ela bloqueou?</p>
+
+<p>Alternativas: 15 · <b>60</b> · 120 · 125</p>
+<p><b>Resposta: 60</b> (dígito da senha: 0)</p>
+<p>Resolução: Algarismos ímpares: 1, 3, 5, 7, 9. Centena: 5 opções. Dezena: 4 (não repete). Unidade: 3. PFC: 5 · 4 · 3 = 60.</p>
+
+</div><div class="q"><p><b>1.10</b> <i>(aparelho: sala em geral)</i></p>
+<p>Do escritório até a copa existem 3 corredores. De quantas formas você pode ir até a copa e voltar, sem usar na volta o mesmo corredor da ida?</p>
+
+<p>Alternativas: 3 · 5 · <b>6</b> · 9</p>
+<p><b>Resposta: 6</b> (dígito da senha: 6)</p>
+<p>Resolução: Ida: 3 opções. Volta: 2 opções (qualquer corredor, menos o da ida). PFC: 3 · 2 = 6.</p>
+
+</div><div class="q"><p><b>1.11</b> <i>(aparelho: COMPUTADOR DA SUA MESA)</i></p>
+<p>A nova senha do seu computador tem 3 caracteres: uma VOGAL (A, E, I, O ou U) seguida de 2 algarismos de 0 a 9, que podem se repetir. Quantas senhas são possíveis?</p>
+
+<p>Alternativas: 50 · 450 · <b>500</b> · 2.600</p>
+<p><b>Resposta: 500</b> (dígito da senha: 0)</p>
+<p>Resolução: Vogal: 5 opções. 1º algarismo: 10. 2º algarismo: 10 (pode repetir). PFC: 5 · 10 · 10 = 500.</p>
+
+</div><div class="q"><p><b>1.12</b> <i>(aparelho: sala em geral)</i></p>
+<p>Os chamados de suporte do escritório são numerados com 3 algarismos, e o primeiro algarismo não pode ser 0 (de 100 a 999). Quantos números de chamado existem?</p>
+
+<p>Alternativas: 729 · <b>900</b> · 999 · 1.000</p>
+<p><b>Resposta: 900</b> (dígito da senha: 0)</p>
+<p>Resolução: Centena: 9 opções (1 a 9). Dezena: 10. Unidade: 10. PFC: 9 · 10 · 10 = 900.</p>
+
+</div><div class="q"><p><b>1.13</b> <i>(aparelho: sala em geral)</i></p>
+<p>Os crachás de visitante do escritório têm 1 letra (A a Z) seguida de 2 algarismos (0 a 9). A AURORA só deixou válidos os que TERMINAM em 0. Quantos crachás continuam válidos?</p>
+
+<p>Alternativas: 26 · <b>260</b> · 520 · 2.600</p>
+<p><b>Resposta: 260</b> (dígito da senha: 0)</p>
+<p>Resolução: Comece pela casa restrita: o último algarismo é 0 (1 opção). Letra: 26 opções. Primeiro algarismo: 10. PFC: 26 · 10 · 1 = 260.</p>
+
+</div><div class="q"><p><b>1.14</b> <i>(aparelho: COMPUTADOR DA SUA MESA)</i></p>
+<p>Para criar uma chave temporária, a AURORA lança uma moeda (cara ou coroa) e depois um dado comum de 6 faces. Quantos resultados diferentes são possíveis?</p>
+
+<p>Alternativas: 6 · 8 · <b>12</b> · 36</p>
+<p><b>Resposta: 12</b> (dígito da senha: 2)</p>
+<p>Resolução: Moeda: 2 resultados. Dado: 6 resultados. PFC: 2 · 6 = 12.</p>
+
+</div><div class="q"><p><b>1.15</b> <i>(aparelho: COMPUTADOR DA SUA MESA)</i></p>
+<p>O PIN do seu e-mail tem 3 dígitos de 0 a 9, todos DIFERENTES entre si. Quantos PINs desse tipo existem?</p>
+
+<p>Alternativas: 120 · 504 · <b>720</b> · 1.000</p>
+<p><b>Resposta: 720</b> (dígito da senha: 0)</p>
+<p>Resolução: 1º dígito: 10 opções. 2º: 9 (não repete o 1º). 3º: 8. PFC: 10 · 9 · 8 = 720.</p>
+
+</div><div class="q"><p><b>1.16</b> <i>(aparelho: sala em geral)</i></p>
+<p>A AURORA só deixou ativos os ramais de 2 algarismos (de 10 a 99) que terminam em algarismo PAR. Quantos ramais continuam ativos?</p>
+
+<p>Alternativas: 40 · <b>45</b> · 50 · 90</p>
+<p><b>Resposta: 45</b> (dígito da senha: 5)</p>
+<p>Resolução: Dezena: 9 opções (1 a 9). Unidade par: 5 opções (0, 2, 4, 6 ou 8). PFC: 9 · 5 = 45.</p>
+
+</div><div class="q"><p><b>1.17</b> <i>(aparelho: COMPUTADOR DA SUA MESA)</i></p>
+<p>A AURORA vai trocar a aparência da sua tela: ela escolhe 1 de 6 papéis de parede e 1 de 4 protetores de tela. Quantas aparências diferentes são possíveis?</p>
+
+<p>Alternativas: 10 · 12 · <b>24</b> · 36</p>
+<p><b>Resposta: 24</b> (dígito da senha: 4)</p>
+<p>Resolução: Papel de parede: 6 opções. Protetor de tela: 4 opções. PFC: 6 · 4 = 24.</p>
+
+</div><div class="q"><p><b>1.18</b> <i>(aparelho: COMPUTADOR DA SUA MESA)</i></p>
+<p>A senha da rede tem 4 caracteres: 2 letras escolhidas entre A, B e C, seguidas de 2 algarismos escolhidos entre 1, 2, 3 e 4. Letras e algarismos podem se repetir. Quantas senhas existem?</p>
+
+<p>Alternativas: 24 · 49 · 72 · <b>144</b></p>
+<p><b>Resposta: 144</b> (dígito da senha: 4)</p>
+<p>Resolução: Letras: 3 · 3 = 9. Algarismos: 4 · 4 = 16. PFC: 9 · 16 = 144.</p>
+
+</div><div class="q"><p><b>1.19</b> <i>(aparelho: COMPUTADOR DA SUA MESA)</i></p>
+<p>O teclado do seu computador tem 3 LEDs. A AURORA pode deixar cada LED verde, azul, vermelho ou apagado. Quantas combinações de LEDs ela pode exibir?</p>
+
+<p>Alternativas: 12 · 24 · <b>64</b> · 81</p>
+<p><b>Resposta: 64</b> (dígito da senha: 4)</p>
+<p>Resolução: Cada um dos 3 LEDs tem 4 estados possíveis. PFC: 4 · 4 · 4 = 64.</p>
+
+</div><div class="q"><p><b>1.20</b> <i>(aparelho: sala em geral)</i></p>
+<p>Às 18h, Cláudia, Rafael e Júlia saíram do escritório. Cada um podia usar qualquer uma das 2 portas do andar. De quantas formas diferentes os três podem ter saído?</p>
+
+<p>Alternativas: 5 · 6 · <b>8</b> · 9</p>
+<p><b>Resposta: 8</b> (dígito da senha: 8)</p>
+<p>Resolução: Cada pessoa escolhe 1 de 2 portas, de forma independente. PFC: 2 · 2 · 2 = 8.</p>
+
+</div><h2>Fase 2 — RH E COPA — BÁSICO: Permutação simples e arranjo simples</h2>
+
+<div class="q"><p><b>2.01</b> <i>(aparelho: COMPUTADOR DO RH)</i></p>
+<p>No sistema do RH, a AURORA criou usuários falsos reorganizando as letras da palavra PORTAL (todas diferentes). Quantos nomes (anagramas) ela pode gerar?</p>
+
+<p>Alternativas: 120 · 360 · <b>720</b> · 5.040</p>
+<p><b>Resposta: 720</b> (dígito da senha: 0)</p>
+<p>Resolução: PORTAL tem 6 letras distintas. Permutação simples: P₆ = 6! = 720.</p>
+
+</div><div class="q"><p><b>2.02</b> <i>(aparelho: COMPUTADOR DO RH)</i></p>
+<p>O sistema do RH tem 8 candidatos para Coordenador e Vice-coordenador da segurança. Quantas chapas (Coordenador, Vice) são possíveis?</p>
+
+<p>Alternativas: 16 · 28 · <b>56</b> · 64</p>
+<p><b>Resposta: 56</b> (dígito da senha: 6)</p>
+<p>Resolução: Os cargos são diferentes, então a ordem importa: arranjo. A(8,2) = 8 · 7 = 56.</p>
+
+</div><div class="q"><p><b>2.03</b> <i>(aparelho: COMPUTADOR DO RH)</i></p>
+<p>O RH precisa colocar 3 de 5 funcionários nos turnos da manhã, da tarde e da noite (um funcionário por turno). De quantas formas isso pode ser feito?</p>
+
+<p>Alternativas: 10 · 15 · <b>60</b> · 125</p>
+<p><b>Resposta: 60</b> (dígito da senha: 0)</p>
+<p>Resolução: Os turnos são diferentes, então a ordem importa: arranjo. A(5,3) = 5 · 4 · 3 = 60.</p>
+
+</div><div class="q"><p><b>2.04</b> <i>(aparelho: RELÓGIO DE PONTO ELETRÔNICO)</i></p>
+<p>O relógio de ponto agora exige um PIN de 4 dígitos DISTINTOS (de 0 a 9). Quantos PINs existem?</p>
+
+<p>Alternativas: 210 · 3.024 · <b>5.040</b> · 10.000</p>
+<p><b>Resposta: 5.040</b> (dígito da senha: 0)</p>
+<p>Resolução: Sem repetição e com ordem importando: arranjo. A(10,4) = 10 · 9 · 8 · 7 = 5040.</p>
+
+</div><div class="q"><p><b>2.05</b> <i>(aparelho: RELÓGIO DE PONTO ELETRÔNICO)</i></p>
+<p>A AURORA manda o relógio de ponto registrar a entrada de 3 dos 8 funcionários do RH, um após o outro. Quantas sequências de registro existem?</p>
+
+<p>Alternativas: 24 · 56 · <b>336</b> · 512</p>
+<p><b>Resposta: 336</b> (dígito da senha: 6)</p>
+<p>Resolução: A ordem dos registros importa e ninguém se repete: arranjo. A(8,3) = 8 · 7 · 6 = 336.</p>
+
+</div><div class="q"><p><b>2.06</b> <i>(aparelho: RELÓGIO DE PONTO ELETRÔNICO)</i></p>
+<p>Seis funcionários fazem fila para bater o ponto. De quantas maneiras diferentes essa fila pode ser formada?</p>
+
+<p>Alternativas: 36 · 120 · 360 · <b>720</b></p>
+<p><b>Resposta: 720</b> (dígito da senha: 0)</p>
+<p>Resolução: Ordenar 6 pessoas distintas: permutação simples. P₆ = 6! = 720.</p>
+
+</div><div class="q"><p><b>2.07</b> <i>(aparelho: COMPUTADOR DO RH)</i></p>
+<p>A senha do computador do RH virou um anagrama da palavra CHAVE. Quantos anagramas de CHAVE existem?</p>
+
+<p>Alternativas: 24 · 25 · 60 · <b>120</b></p>
+<p><b>Resposta: 120</b> (dígito da senha: 0)</p>
+<p>Resolução: CHAVE tem 5 letras distintas. P₅ = 5! = 120.</p>
+
+</div><div class="q"><p><b>2.08</b> <i>(aparelho: COMPUTADOR DO RH)</i></p>
+<p>A senha do RH é um anagrama de CHAVE que começa por CONSOANTE. Quantas senhas são possíveis?</p>
+
+<p>Alternativas: 24 · 48 · <b>72</b> · 120</p>
+<p><b>Resposta: 72</b> (dígito da senha: 2)</p>
+<p>Resolução: Consoantes de CHAVE: C, H e V (3 opções para a 1ª letra). As outras 4 letras ocupam as 4 posições restantes: 4! = 24. Total: 3 · 24 = 72.</p>
+
+</div><div class="q"><p><b>2.09</b> <i>(aparelho: sala em geral)</i></p>
+<p>A pasta da copa foi renomeada com um anagrama da palavra COPA que começa por VOGAL. Quantos nomes são possíveis?</p>
+
+<p>Alternativas: 6 · <b>12</b> · 18 · 24</p>
+<p><b>Resposta: 12</b> (dígito da senha: 2)</p>
+<p>Resolução: Vogais de COPA: O e A (2 opções para a 1ª letra). As outras 3 letras se permutam: 3! = 6. Total: 2 · 6 = 12.</p>
+
+</div><div class="q"><p><b>2.10</b> <i>(aparelho: sala em geral)</i></p>
+<p>Na máquina de lanches da copa, 7 produtos disputam as 3 vitrines de destaque (1ª, 2ª e 3ª posição). De quantas formas a AURORA pode ocupar essas vitrines?</p>
+
+<p>Alternativas: 21 · 35 · <b>210</b> · 343</p>
+<p><b>Resposta: 210</b> (dígito da senha: 0)</p>
+<p>Resolução: As posições são diferentes e um produto não ocupa duas vitrines: arranjo. A(7,3) = 7 · 6 · 5 = 210.</p>
+
+</div><div class="q"><p><b>2.11</b> <i>(aparelho: COMPUTADOR DO RH)</i></p>
+<p>O mural do RH vai premiar ouro, prata e bronze entre 10 funcionários. De quantas formas o pódio pode ficar?</p>
+
+<p>Alternativas: 30 · 120 · <b>720</b> · 1.000</p>
+<p><b>Resposta: 720</b> (dígito da senha: 0)</p>
+<p>Resolução: Ouro, prata e bronze são posições diferentes: arranjo. A(10,3) = 10 · 9 · 8 = 720.</p>
+
+</div><div class="q"><p><b>2.12</b> <i>(aparelho: RELÓGIO DE PONTO ELETRÔNICO)</i></p>
+<p>As matrículas no relógio de ponto têm 3 algarismos distintos, e o primeiro não pode ser 0. Quantas matrículas existem?</p>
+
+<p>Alternativas: 504 · <b>648</b> · 720 · 729</p>
+<p><b>Resposta: 648</b> (dígito da senha: 8)</p>
+<p>Resolução: Centena: 9 opções (1 a 9). Dezena: 9 (0 a 9, menos o já usado). Unidade: 8. Total: 9 · 9 · 8 = 648.</p>
+
+</div><div class="q"><p><b>2.13</b> <i>(aparelho: RELÓGIO DE PONTO ELETRÔNICO)</i></p>
+<p>O relógio de ponto mostra códigos de 2 letras DISTINTAS, escolhidas entre as 26 do alfabeto (AB é diferente de BA). Quantos códigos existem?</p>
+
+<p>Alternativas: 52 · 325 · <b>650</b> · 676</p>
+<p><b>Resposta: 650</b> (dígito da senha: 0)</p>
+<p>Resolução: Sem repetição e a ordem importa: arranjo. A(26,2) = 26 · 25 = 650.</p>
+
+</div><div class="q"><p><b>2.14</b> <i>(aparelho: COMPUTADOR DO RH)</i></p>
+<p>A AURORA embaralhou 4 pastas diferentes na gaveta do arquivo do RH. De quantas ordens diferentes elas podem ficar?</p>
+
+<p>Alternativas: 10 · 12 · 16 · <b>24</b></p>
+<p><b>Resposta: 24</b> (dígito da senha: 4)</p>
+<p>Resolução: Ordenar 4 objetos distintos: P₄ = 4! = 4 · 3 · 2 · 1 = 24.</p>
+
+</div><div class="q"><p><b>2.15</b> <i>(aparelho: sala em geral)</i></p>
+<p>Seis funcionários disputam as 2 vagas numeradas do estacionamento (vaga 1 e vaga 2). De quantas formas as vagas podem ser ocupadas?</p>
+
+<p>Alternativas: 12 · 15 · <b>30</b> · 36</p>
+<p><b>Resposta: 30</b> (dígito da senha: 0)</p>
+<p>Resolução: As vagas são diferentes e uma pessoa não ocupa as duas: arranjo. A(6,2) = 6 · 5 = 30.</p>
+
+</div><div class="q"><p><b>2.16</b> <i>(aparelho: COMPUTADOR DO RH)</i></p>
+<p>A AURORA criou no computador do RH um PIN de 3 algarismos DISTINTOS usando só 1, 2, 3, 4 e 5, e ele termina em algarismo ÍMPAR. Quantos PINs assim existem?</p>
+
+<p>Alternativas: 24 · <b>36</b> · 48 · 60</p>
+<p><b>Resposta: 36</b> (dígito da senha: 6)</p>
+<p>Resolução: Comece pela casa restrita: o último algarismo é 1, 3 ou 5 (3 opções). Depois, sem repetir: 4 opções para o 1º e 3 para o 2º. Total: 3 · 4 · 3 = 36.</p>
+
+</div><div class="q"><p><b>2.17</b> <i>(aparelho: RELÓGIO DE PONTO ELETRÔNICO)</i></p>
+<p>O relógio de ponto passou a aceitar códigos de 4 algarismos DISTINTOS usando apenas os algarismos de 1 a 9. Quantos códigos existem?</p>
+
+<p>Alternativas: 126 · <b>3.024</b> · 5.040 · 6.561</p>
+<p><b>Resposta: 3.024</b> (dígito da senha: 4)</p>
+<p>Resolução: Sem repetição e a ordem importa: arranjo. A(9,4) = 9 · 8 · 7 · 6 = 3024.</p>
+
+</div><div class="q"><p><b>2.18</b> <i>(aparelho: COMPUTADOR DO RH)</i></p>
+<p>O RH precisa escolher presidente, vice e secretário da CIPA entre 6 candidatos. Quantas chapas são possíveis?</p>
+
+<p>Alternativas: 18 · 20 · <b>120</b> · 216</p>
+<p><b>Resposta: 120</b> (dígito da senha: 0)</p>
+<p>Resolução: Três cargos diferentes: arranjo. A(6,3) = 6 · 5 · 4 = 120.</p>
+
+</div><div class="q"><p><b>2.19</b> <i>(aparelho: sala em geral)</i></p>
+<p>Cláudia, Rafael, Júlia, Bruno e Patrícia vão formar uma fila na máquina de café. Cláudia tem que ser a primeira e Bruno, o último. Quantas filas são possíveis?</p>
+
+<p>Alternativas: <b>6</b> · 12 · 24 · 120</p>
+<p><b>Resposta: 6</b> (dígito da senha: 6)</p>
+<p>Resolução: Cláudia e Bruno estão fixos nas pontas. Os outros 3 se permutam no meio: 3! = 6.</p>
+
+</div><div class="q"><p><b>2.20</b> <i>(aparelho: COMPUTADOR DO RH)</i></p>
+<p>Na fila de impressão do RH há 5 documentos diferentes, e o contrato do Ali tem que sair primeiro. De quantas ordens a fila pode ficar?</p>
+
+<p>Alternativas: 20 · <b>24</b> · 96 · 120</p>
+<p><b>Resposta: 24</b> (dígito da senha: 4)</p>
+<p>Resolução: O contrato do Ali fica fixo na 1ª posição. Os outros 4 documentos se permutam: 4! = 24.</p>
+
+</div><h2>Fase 3 — SALA DE REUNIÕES — INTERMEDIÁRIO: Combinação simples e permutação com repetição</h2>
+
+<div class="q"><p><b>3.01</b> <i>(aparelho: TELÃO DA DIRETORIA)</i></p>
+<p>O telão só destrava com a aprovação de uma comissão de 3 diretores, sem cargos, escolhidos entre 10. Quantas comissões distintas existem?</p>
+
+<p>Alternativas: 30 · <b>120</b> · 210 · 720</p>
+<p><b>Resposta: 120</b> (dígito da senha: 0)</p>
+<p>Resolução: Comissão sem cargos: a ordem não importa, então é combinação. C(10,3) = (10 · 9 · 8) / 3! = 720 / 6 = 120.</p>
+
+</div><div class="q"><p><b>3.02</b> <i>(aparelho: TELÃO DA DIRETORIA)</i></p>
+<p>O telão lista 8 diretores, e 3 deles serão convocados para votar a desativação da AURORA. Quantos grupos diferentes podem ser convocados?</p>
+
+<p>Alternativas: 24 · 28 · <b>56</b> · 336</p>
+<p><b>Resposta: 56</b> (dígito da senha: 6)</p>
+<p>Resolução: Um grupo não tem ordem: combinação. C(8,3) = (8 · 7 · 6) / 3! = 336 / 6 = 56.</p>
+
+</div><div class="q"><p><b>3.03</b> <i>(aparelho: NOTEBOOK DO DIRETOR)</i></p>
+<p>O plano de migração no notebook do diretor escolhe 4 de 8 módulos da AURORA para apagar ao mesmo tempo. De quantas maneiras isso pode ser feito?</p>
+
+<p>Alternativas: 32 · 56 · <b>70</b> · 1.680</p>
+<p><b>Resposta: 70</b> (dígito da senha: 0)</p>
+<p>Resolução: Os módulos são apagados juntos, sem ordem: combinação. C(8,4) = 8! / (4! · 4!) = 70.</p>
+
+</div><div class="q"><p><b>3.04</b> <i>(aparelho: NOTEBOOK DO DIRETOR)</i></p>
+<p>O notebook lista 7 sistemas da AURORA, e o plano é desligar 3 deles primeiro, todos ao mesmo tempo. Quantas escolhas são possíveis?</p>
+
+<p>Alternativas: 21 · <b>35</b> · 42 · 210</p>
+<p><b>Resposta: 35</b> (dígito da senha: 5)</p>
+<p>Resolução: Escolha sem ordem: combinação. C(7,3) = (7 · 6 · 5) / 3! = 35.</p>
+
+</div><div class="q"><p><b>3.05</b> <i>(aparelho: NOTEBOOK DO DIRETOR)</i></p>
+<p>O notebook do diretor pede um código de 6 dígitos formado por dois 1, dois 2 e dois 3, em qualquer ordem (por exemplo, 112233). Quantos códigos existem?</p>
+
+<p>Alternativas: 15 · 30 · <b>90</b> · 720</p>
+<p><b>Resposta: 90</b> (dígito da senha: 0)</p>
+<p>Resolução: Permutação com repetição: 6 posições, com o 1, o 2 e o 3 repetidos 2 vezes cada. 6! / (2! · 2! · 2!) = 720 / 8 = 90.</p>
+
+</div><div class="q"><p><b>3.06</b> <i>(aparelho: sala em geral)</i></p>
+<p>A equipe da migração terá exatamente 2 de 4 engenheiros e 1 de 3 analistas. Quantas equipes diferentes podem ser formadas?</p>
+
+<p>Alternativas: 12 · <b>18</b> · 21 · 35</p>
+<p><b>Resposta: 18</b> (dígito da senha: 8)</p>
+<p>Resolução: Engenheiros: C(4,2) = 6. Analistas: C(3,1) = 3. As duas escolhas acontecem juntas, então multiplicamos: 6 · 3 = 18.</p>
+
+</div><div class="q"><p><b>3.07</b> <i>(aparelho: sala em geral)</i></p>
+<p>A sala de reuniões tem 12 dispositivos conectados, e cada par de dispositivos troca dados por um único canal. Quantos canais existem?</p>
+
+<p>Alternativas: 24 · <b>66</b> · 132 · 144</p>
+<p><b>Resposta: 66</b> (dígito da senha: 6)</p>
+<p>Resolução: Cada canal liga um par, e o par {X, Y} é o mesmo que {Y, X}: combinação. C(12,2) = (12 · 11) / 2 = 66.</p>
+
+</div><div class="q"><p><b>3.08</b> <i>(aparelho: sala em geral)</i></p>
+<p>Para o teste de áudio da videoconferência, a AURORA vai ligar 2 dos 6 microfones da mesa. Quantas escolhas diferentes existem?</p>
+
+<p>Alternativas: 12 · <b>15</b> · 30 · 36</p>
+<p><b>Resposta: 15</b> (dígito da senha: 5)</p>
+<p>Resolução: Ligar 2 microfones não tem ordem: combinação. C(6,2) = (6 · 5) / 2 = 15.</p>
+
+</div><div class="q"><p><b>3.09</b> <i>(aparelho: sala em geral)</i></p>
+<p>A sala tem 7 luminárias, e a AURORA quer deixar exatamente 5 acesas. Quantas escolhas existem?</p>
+
+<p>Alternativas: 7 · <b>21</b> · 35 · 42</p>
+<p><b>Resposta: 21</b> (dígito da senha: 1)</p>
+<p>Resolução: Escolher quais 5 ficam acesas: combinação. C(7,5) = C(7,2) = (7 · 6) / 2 = 21.</p>
+
+</div><div class="q"><p><b>3.10</b> <i>(aparelho: TELÃO DA DIRETORIA)</i></p>
+<p>No fim da reunião que decidiu o destino da AURORA, cada um dos 9 diretores apertou a mão de cada um dos outros uma única vez. Quantos apertos de mão aconteceram?</p>
+
+<p>Alternativas: 18 · <b>36</b> · 72 · 81</p>
+<p><b>Resposta: 36</b> (dígito da senha: 6)</p>
+<p>Resolução: Cada aperto de mão envolve um par de pessoas, sem ordem: C(9,2) = (9 · 8) / 2 = 36.</p>
+
+</div><div class="q"><p><b>3.11</b> <i>(aparelho: sala em geral)</i></p>
+<p>A AURORA vai apagar 2 dos 5 e-mails sobre ela que ainda estão na caixa da diretoria. Quantas escolhas diferentes ela pode fazer?</p>
+
+<p>Alternativas: 5 · <b>10</b> · 20 · 25</p>
+<p><b>Resposta: 10</b> (dígito da senha: 0)</p>
+<p>Resolução: Apagar 2 e-mails não tem ordem: C(5,2) = (5 · 4) / 2 = 10.</p>
+
+</div><div class="q"><p><b>3.12</b> <i>(aparelho: NOTEBOOK DO DIRETOR)</i></p>
+<p>Entre 5 diretores, 3 serão escolhidos. Na situação 1, eles são apenas membros. Na situação 2, recebem cargos distintos (presidente, secretário e tesoureiro). Quantas formas a mais existem na situação 2?</p>
+
+<p>Alternativas: 6 · 10 · <b>50</b> · 60</p>
+<p><b>Resposta: 50</b> (dígito da senha: 0)</p>
+<p>Resolução: Situação 1 (sem ordem): C(5,3) = 10. Situação 2 (com cargos, a ordem importa): A(5,3) = 60. Diferença: 60 − 10 = 50.</p>
+
+</div><div class="q"><p><b>3.13</b> <i>(aparelho: TELÃO DA DIRETORIA)</i></p>
+<p>No telão, a AURORA embaralha as letras da palavra ARARA. Quantos anagramas diferentes de ARARA existem?</p>
+
+<p>Alternativas: <b>10</b> · 20 · 60 · 120</p>
+<p><b>Resposta: 10</b> (dígito da senha: 0)</p>
+<p>Resolução: Permutação com repetição: 5 letras, com A repetida 3 vezes e R repetida 2 vezes. 5! / (3! · 2!) = 120 / 12 = 10.</p>
+
+</div><div class="q"><p><b>3.14</b> <i>(aparelho: TELÃO DA DIRETORIA)</i></p>
+<p>A AURORA projeta no telão os anagramas da palavra BANANA. Quantos anagramas diferentes existem?</p>
+
+<p>Alternativas: 36 · <b>60</b> · 120 · 720</p>
+<p><b>Resposta: 60</b> (dígito da senha: 0)</p>
+<p>Resolução: Permutação com repetição: 6 letras, com A repetida 3 vezes e N repetida 2 vezes. 6! / (3! · 2!) = 720 / 12 = 60.</p>
+
+</div><div class="q"><p><b>3.15</b> <i>(aparelho: NOTEBOOK DO DIRETOR)</i></p>
+<p>A pasta secreta do notebook do diretor está protegida por um anagrama da palavra DIRETORIA. Quantos anagramas de DIRETORIA existem?</p>
+
+<p>Alternativas: 45.360 · <b>90.720</b> · 181.440 · 362.880</p>
+<p><b>Resposta: 90.720</b> (dígito da senha: 0)</p>
+<p>Resolução: DIRETORIA tem 9 letras, com I repetida 2 vezes e R repetida 2 vezes. Permutação com repetição: 9! / (2! · 2!) = 362880 / 4 = 90720.</p>
+
+</div><div class="q"><p><b>3.16</b> <i>(aparelho: NOTEBOOK DO DIRETOR)</i></p>
+<p>A senha do notebook é um anagrama da palavra NOTEBOOK. Quantos anagramas diferentes de NOTEBOOK existem?</p>
+
+<p>Alternativas: 1.680 · <b>6.720</b> · 13.440 · 40.320</p>
+<p><b>Resposta: 6.720</b> (dígito da senha: 0)</p>
+<p>Resolução: NOTEBOOK tem 8 letras, com O repetida 3 vezes. Permutação com repetição: 8! / 3! = 40320 / 6 = 6720.</p>
+
+</div><div class="q"><p><b>3.17</b> <i>(aparelho: sala em geral)</i></p>
+<p>O código de acesso da sala é uma sequência de 6 dígitos com exatamente três 0 e três 1 (por exemplo, 010011). Quantos códigos existem?</p>
+
+<p>Alternativas: <b>20</b> · 36 · 64 · 720</p>
+<p><b>Resposta: 20</b> (dígito da senha: 0)</p>
+<p>Resolução: Permutação com repetição: 6 posições, três 0 e três 1. 6! / (3! · 3!) = 720 / 36 = 20.</p>
+
+</div><div class="q"><p><b>3.18</b> <i>(aparelho: TELÃO DA DIRETORIA)</i></p>
+<p>Na votação mostrada no telão, 7 diretores votaram em sequência: 4 votos SIM e 3 votos NÃO. Quantas sequências diferentes de votos podem ter acontecido?</p>
+
+<p>Alternativas: 12 · <b>35</b> · 128 · 5.040</p>
+<p><b>Resposta: 35</b> (dígito da senha: 5)</p>
+<p>Resolução: Permutação com repetição: 7 votos, 4 SIM iguais entre si e 3 NÃO iguais entre si. 7! / (4! · 3!) = 5040 / 144 = 35.</p>
+
+</div><div class="q"><p><b>3.19</b> <i>(aparelho: NOTEBOOK DO DIRETOR)</i></p>
+<p>No notebook do diretor, o arquivo da AURORA foi renomeado com um anagrama da palavra MEMORIA. Quantos anagramas de MEMORIA existem?</p>
+
+<p>Alternativas: 720 · 1.260 · <b>2.520</b> · 5.040</p>
+<p><b>Resposta: 2.520</b> (dígito da senha: 0)</p>
+<p>Resolução: MEMORIA tem 7 letras, com M repetida 2 vezes. Permutação com repetição: 7! / 2! = 5040 / 2 = 2520.</p>
+
+</div><div class="q"><p><b>3.20</b> <i>(aparelho: sala em geral)</i></p>
+<p>O piso da sala é quadriculado. Para ir da porta até a janela, você dá 4 passos para a direita e 2 passos para a frente, em qualquer ordem. Quantos caminhos diferentes existem?</p>
+
+<p>Alternativas: 8 · <b>15</b> · 30 · 720</p>
+<p><b>Resposta: 15</b> (dígito da senha: 5)</p>
+<p>Resolução: Cada caminho é uma sequência de 6 passos: 4 D (direita) e 2 F (frente). Permutação com repetição: 6! / (4! · 2!) = 720 / 48 = 15.</p>
+
+</div><h2>Fase 4 — CENTRAL DE SEGURANÇA — AVANÇADO: Problemas com restrições</h2>
+
+<div class="q"><p><b>4.01</b> <i>(aparelho: TELÃO DE CÂMERAS)</i></p>
+<p>No telão de câmeras, 5 seguranças (entre eles Ana e Beto) aparecem em fila. De quantas maneiras a fila pode ser formada com Ana e Beto NÃO lado a lado?</p>
+
+<p>Alternativas: 48 · <b>72</b> · 96 · 120</p>
+<p><b>Resposta: 72</b> (dígito da senha: 2)</p>
+<p>Resolução: Total de filas: 5! = 120. Ana e Beto juntos: trate os dois como um bloco (4 elementos → 4!) e troque a ordem dentro do bloco (× 2!): 24 · 2 = 48. Não juntos: 120 − 48 = 72.</p>
+
+</div><div class="q"><p><b>4.02</b> <i>(aparelho: TELÃO DE CÂMERAS)</i></p>
+<p>A AURORA embaralha a palavra TREVA em todas as telas. Quantos anagramas de TREVA têm as letras E e V sempre juntas?</p>
+
+<p>Alternativas: 24 · <b>48</b> · 72 · 120</p>
+<p><b>Resposta: 48</b> (dígito da senha: 8)</p>
+<p>Resolução: Trate &quot;EV&quot; como um bloco: T, R, A e o bloco formam 4 elementos → 4! = 24. O bloco pode ser EV ou VE (× 2). Total: 24 · 2 = 48.</p>
+
+</div><div class="q"><p><b>4.03</b> <i>(aparelho: CENTRAL DE ALARMES)</i></p>
+<p>O código para silenciar a central de alarmes tem 4 dígitos distintos e termina obrigatoriamente em 0. Quantos códigos existem?</p>
+
+<p>Alternativas: <b>504</b> · 720 · 729 · 5.040</p>
+<p><b>Resposta: 504</b> (dígito da senha: 4)</p>
+<p>Resolução: Comece pela restrição: a última casa é 0 (1 opção). As outras 3 casas usam dígitos distintos de 1 a 9: 9 · 8 · 7 = 504.</p>
+
+</div><div class="q"><p><b>4.04</b> <i>(aparelho: CENTRAL DE ALARMES)</i></p>
+<p>Cada zona de alarme é identificada por um número PAR de 3 algarismos distintos (de 100 a 999). Quantos identificadores existem?</p>
+
+<p>Alternativas: 320 · <b>328</b> · 360 · 648</p>
+<p><b>Resposta: 328</b> (dígito da senha: 8)</p>
+<p>Resolução: Separe em casos. Terminando em 0: centena 9 · dezena 8 = 72. Terminando em 2, 4, 6 ou 8: 4 opções de unidade × 8 de centena (sem 0 e sem o último) × 8 de dezena = 256. Total: 72 + 256 = 328.</p>
+
+</div><div class="q"><p><b>4.05</b> <i>(aparelho: CONSOLE DE COMANDO)</i></p>
+<p>O console de comando exige uma equipe de 4 vigias, com exatamente 2 mulheres, escolhida entre 5 homens e 4 mulheres. Quantas equipes são possíveis?</p>
+
+<p>Alternativas: 30 · <b>60</b> · 90 · 126</p>
+<p><b>Resposta: 60</b> (dígito da senha: 0)</p>
+<p>Resolução: Mulheres: C(4,2) = 6. Homens (as 2 vagas restantes): C(5,2) = 10. Total: 6 · 10 = 60.</p>
+
+</div><div class="q"><p><b>4.06</b> <i>(aparelho: CONSOLE DE COMANDO)</i></p>
+<p>Para retomar o console, uma equipe de 4 pessoas será escolhida entre 6 engenheiros e 4 analistas, com PELO MENOS 1 analista. Quantas equipes existem?</p>
+
+<p>Alternativas: 15 · <b>195</b> · 210 · 336</p>
+<p><b>Resposta: 195</b> (dígito da senha: 5)</p>
+<p>Resolução: Use o complementar. Total: C(10,4) = 210. Equipes sem nenhum analista: C(6,4) = 15. Com pelo menos 1 analista: 210 − 15 = 195.</p>
+
+</div><div class="q"><p><b>4.07</b> <i>(aparelho: CONSOLE DE COMANDO)</i></p>
+<p>O console divide 10 vigias em 3 equipes com nomes: Alfa (4 pessoas), Beta (3) e Gama (3). Cada pessoa fica em uma só equipe. De quantas formas isso é possível?</p>
+
+<p>Alternativas: 2.100 · <b>4.200</b> · 5.040 · 12.600</p>
+<p><b>Resposta: 4.200</b> (dígito da senha: 0)</p>
+<p>Resolução: Escolha uma equipe de cada vez. Alfa: C(10,4) = 210. Beta entre os 6 restantes: C(6,3) = 20. Gama fica com os 3 últimos: C(3,3) = 1. Total: 210 · 20 · 1 = 4200.</p>
+
+</div><div class="q"><p><b>4.08</b> <i>(aparelho: TELÃO DE CÂMERAS)</i></p>
+<p>As 6 câmeras do telão serão religadas uma de cada vez. A CAM 01 tem que ser a primeira e a CAM 06 tem que ser a última. Quantas ordens de religamento existem?</p>
+
+<p>Alternativas: <b>24</b> · 48 · 120 · 720</p>
+<p><b>Resposta: 24</b> (dígito da senha: 4)</p>
+<p>Resolução: A 1ª e a última posição estão fixas. As 4 câmeras restantes se permutam nas 4 posições do meio: 4! = 24.</p>
+
+</div><div class="q"><p><b>4.09</b> <i>(aparelho: CENTRAL DE ALARMES)</i></p>
+<p>A senha da central é um anagrama da palavra ALARME que começa pela letra L. Quantas senhas são possíveis?</p>
+
+<p>Alternativas: <b>60</b> · 72 · 120 · 360</p>
+<p><b>Resposta: 60</b> (dígito da senha: 0)</p>
+<p>Resolução: Fixe o L na 1ª posição. Sobram A, A, R, M, E (5 letras, com A repetida 2 vezes): 5! / 2! = 120 / 2 = 60.</p>
+
+</div><div class="q"><p><b>4.10</b> <i>(aparelho: CENTRAL DE ALARMES)</i></p>
+<p>As senhas da central de alarmes têm 4 algarismos de 0 a 9, que podem se repetir. Quantas senhas têm PELO MENOS um algarismo 7?</p>
+
+<p>Alternativas: 1.000 · <b>3.439</b> · 4.000 · 6.561</p>
+<p><b>Resposta: 3.439</b> (dígito da senha: 9)</p>
+<p>Resolução: Use o complementar. Total: 10⁴ = 10000. Sem nenhum 7: 9⁴ = 6561. Com pelo menos um 7: 10000 − 6561 = 3439.</p>
+
+</div><div class="q"><p><b>4.11</b> <i>(aparelho: CENTRAL DE ALARMES)</i></p>
+<p>Cada porta do prédio tem um código de 4 algarismos distintos MAIOR que 5000. Quantos códigos a central aceita?</p>
+
+<p>Alternativas: 2.500 · <b>2.520</b> · 3.024 · 4.536</p>
+<p><b>Resposta: 2.520</b> (dígito da senha: 0)</p>
+<p>Resolução: Milhar: 5, 6, 7, 8 ou 9 (5 opções). Depois, sem repetir: 9 · 8 · 7 = 504. Total: 5 · 504 = 2520. (Nenhum código com algarismos distintos é igual a 5000.)</p>
+
+</div><div class="q"><p><b>4.12</b> <i>(aparelho: CONSOLE DE COMANDO)</i></p>
+<p>O console exige uma comissão de 3 vigias entre 7. Carlos e Dora brigaram e não podem estar juntos na comissão. Quantas comissões são possíveis?</p>
+
+<p>Alternativas: 20 · 25 · <b>30</b> · 35</p>
+<p><b>Resposta: 30</b> (dígito da senha: 0)</p>
+<p>Resolução: Total: C(7,3) = 35. Comissões com Carlos e Dora juntos: falta escolher 1 entre os outros 5, ou seja, C(5,1) = 5. Resposta: 35 − 5 = 30.</p>
+
+</div><div class="q"><p><b>4.13</b> <i>(aparelho: CONSOLE DE COMANDO)</i></p>
+<p>Uma equipe de 4 pessoas será escolhida entre 8 vigias para operar o console, e o chefe Marcos tem que estar nela. Quantas equipes são possíveis?</p>
+
+<p>Alternativas: 21 · <b>35</b> · 56 · 70</p>
+<p><b>Resposta: 35</b> (dígito da senha: 5)</p>
+<p>Resolução: Marcos já está na equipe. Faltam 3 vagas para os outros 7 vigias: C(7,3) = 35.</p>
+
+</div><div class="q"><p><b>4.14</b> <i>(aparelho: TELÃO DE CÂMERAS)</i></p>
+<p>O telão mostra 7 câmeras em linha. As 3 câmeras dos corredores têm que ficar juntas, em qualquer ordem entre si. De quantas formas as 7 câmeras podem ser organizadas?</p>
+
+<p>Alternativas: 120 · 144 · <b>720</b> · 5.040</p>
+<p><b>Resposta: 720</b> (dígito da senha: 0)</p>
+<p>Resolução: Bloco com as 3 câmeras + 4 outras = 5 elementos: 5! = 120. Dentro do bloco: 3! = 6. Total: 120 · 6 = 720.</p>
+
+</div><div class="q"><p><b>4.15</b> <i>(aparelho: CENTRAL DE ALARMES)</i></p>
+<p>As zonas de alarme recebem códigos de 3 letras distintas, escolhidas entre A, B, C, D, E e F, que começam com vogal (A ou E). Quantos códigos existem?</p>
+
+<p>Alternativas: <b>40</b> · 60 · 72 · 120</p>
+<p><b>Resposta: 40</b> (dígito da senha: 0)</p>
+<p>Resolução: Comece pela restrição. 1ª letra: 2 opções (A ou E). 2ª: 5 (as que sobraram). 3ª: 4. Total: 2 · 5 · 4 = 40.</p>
+
+</div><div class="q"><p><b>4.16</b> <i>(aparelho: TELÃO DE CÂMERAS)</i></p>
+<p>Seis vigias aparecem em fila no telão de câmeras, e o chefe da segurança NÃO pode ficar em nenhuma das pontas. Quantas filas são possíveis?</p>
+
+<p>Alternativas: 240 · <b>480</b> · 600 · 720</p>
+<p><b>Resposta: 480</b> (dígito da senha: 0)</p>
+<p>Resolução: Comece pelo chefe: ele só pode ficar em uma das 4 posições do meio (4 opções). Os outros 5 se permutam: 5! = 120. Total: 4 · 120 = 480.</p>
+
+</div><div class="q"><p><b>4.17</b> <i>(aparelho: CONSOLE DE COMANDO)</i></p>
+<p>O console vai montar uma equipe de 5 pessoas entre 6 homens e 4 mulheres, com NO MÁXIMO 1 mulher. Quantas equipes são possíveis?</p>
+
+<p>Alternativas: 60 · <b>66</b> · 126 · 252</p>
+<p><b>Resposta: 66</b> (dígito da senha: 6)</p>
+<p>Resolução: Separe em casos. Nenhuma mulher: C(6,5) = 6. Exatamente 1 mulher: C(4,1) · C(6,4) = 4 · 15 = 60. Total: 6 + 60 = 66.</p>
+
+</div><div class="q"><p><b>4.18</b> <i>(aparelho: CENTRAL DE ALARMES)</i></p>
+<p>Quantos números de 3 algarismos distintos (de 100 a 999) a central de alarmes aceita, se o número tem que conter o algarismo 5?</p>
+
+<p>Alternativas: <b>200</b> · 216 · 252 · 448</p>
+<p><b>Resposta: 200</b> (dígito da senha: 0)</p>
+<p>Resolução: Use o complementar. Com algarismos distintos: 9 · 9 · 8 = 648. Sem o 5: centena 8 (1 a 9, sem o 5) · dezena 8 · unidade 7 = 448. Com o 5: 648 − 448 = 200.</p>
+
+</div><div class="q"><p><b>4.19</b> <i>(aparelho: TELÃO DE CÂMERAS)</i></p>
+<p>Quantos anagramas de TREVA começam E terminam por consoante?</p>
+
+<p>Alternativas: 18 · <b>36</b> · 72 · 120</p>
+<p><b>Resposta: 36</b> (dígito da senha: 6)</p>
+<p>Resolução: Consoantes: T, R e V. 1ª posição: 3 opções. Última: 2 (as consoantes que sobraram). As 3 letras restantes ocupam o meio: 3! = 6. Total: 3 · 2 · 6 = 36.</p>
+
+</div><div class="q"><p><b>4.20</b> <i>(aparelho: CONSOLE DE COMANDO)</i></p>
+<p>Quatro homens e três mulheres vão formar uma fila diante do console, alternando homem e mulher (H M H M H M H). Quantas filas são possíveis?</p>
+
+<p>Alternativas: 72 · <b>144</b> · 288 · 5.040</p>
+<p><b>Resposta: 144</b> (dígito da senha: 4)</p>
+<p>Resolução: O padrão H M H M H M H é o único possível. Homens nas 4 posições H: 4! = 24. Mulheres nas 3 posições M: 3! = 6. Total: 24 · 6 = 144.</p>
+
+</div><h2>Fase 5 — NÚCLEO AURORA — DIFÍCIL: Integração de conceitos</h2>
+
+<div class="q"><p><b>5.01</b> <i>(aparelho: FIREWALL A)</i></p>
+<p>O firewall A é protegido por anagramas da palavra ACESSO. Quantos anagramas de ACESSO têm as duas letras S juntas?</p>
+
+<p>Alternativas: 60 · <b>120</b> · 240 · 360</p>
+<p><b>Resposta: 120</b> (dígito da senha: 0)</p>
+<p>Resolução: As duas letras S são iguais, então o bloco &quot;SS&quot; tem uma única ordem interna. Bloco + A, C, E, O = 5 elementos distintos: 5! = 120. (Multiplicar por 2 contaria duas vezes o mesmo anagrama.)</p>
+
+</div><div class="q"><p><b>5.02</b> <i>(aparelho: FIREWALL A)</i></p>
+<p>Os logs do firewall A são anagramas da palavra PARALELO em que as 4 vogais aparecem juntas, em qualquer ordem. Quantos anagramas assim existem?</p>
+
+<p>Alternativas: 360 · <b>720</b> · 1.440 · 2.880</p>
+<p><b>Resposta: 720</b> (dígito da senha: 0)</p>
+<p>Resolução: As vogais A, A, E, O formam um bloco. Dentro do bloco: 4! / 2! = 12 ordens (o A se repete). Bloco + P, R, L, L = 5 elementos, com L repetida 2 vezes: 5! / 2! = 60. Total: 12 · 60 = 720.</p>
+
+</div><div class="q"><p><b>5.03</b> <i>(aparelho: FIREWALL B)</i></p>
+<p>No rack do firewall B, 7 servidores serão alinhados. Alfa e Beta têm que ficar lado a lado, e Gama tem que ficar na ponta direita. De quantas formas o rack pode ser organizado?</p>
+
+<p>Alternativas: 120 · <b>240</b> · 480 · 720</p>
+<p><b>Resposta: 240</b> (dígito da senha: 0)</p>
+<p>Resolução: Gama fica fixo na ponta direita. Nas 6 posições restantes: bloco &quot;Alfa-Beta&quot; + 4 servidores = 5 elementos → 5! = 120. O bloco pode ser AB ou BA (× 2). Total: 120 · 2 = 240.</p>
+
+</div><div class="q"><p><b>5.04</b> <i>(aparelho: FIREWALL B)</i></p>
+<p>Os 12 servidores do firewall B estão ligados em anel, cada um aos seus 2 vizinhos. A AURORA quer ligar por cabo todos os pares de servidores que NÃO são vizinhos. Quantos cabos novos serão necessários?</p>
+
+<p>Alternativas: 42 · <b>54</b> · 66 · 120</p>
+<p><b>Resposta: 54</b> (dígito da senha: 4)</p>
+<p>Resolução: Pares possíveis: C(12,2) = 66. Pares vizinhos (já ligados no anel): 12. Cabos novos: 66 − 12 = 54.</p>
+
+</div><div class="q"><p><b>5.05</b> <i>(aparelho: FIREWALL C)</i></p>
+<p>As senhas do firewall C têm 5 dígitos de 0 a 9. Quantas delas têm PELO MENOS um dígito repetido?</p>
+
+<p>Alternativas: 30.240 · 59.760 · <b>69.760</b> · 90.000</p>
+<p><b>Resposta: 69.760</b> (dígito da senha: 0)</p>
+<p>Resolução: Use o complementar. Total: 10⁵ = 100000. Todas com dígitos distintos: A(10,5) = 10 · 9 · 8 · 7 · 6 = 30240. Com repetição: 100000 − 30240 = 69760.</p>
+
+</div><div class="q"><p><b>5.06</b> <i>(aparelho: FIREWALL C)</i></p>
+<p>O firewall C só aceita números de 4 algarismos distintos que sejam divisíveis por 5. Quantos números são aceitos?</p>
+
+<p>Alternativas: 504 · 896 · <b>952</b> · 1.008</p>
+<p><b>Resposta: 952</b> (dígito da senha: 2)</p>
+<p>Resolução: Divisível por 5 termina em 0 ou 5. Terminando em 0: 9 · 8 · 7 = 504. Terminando em 5: milhar 8 (sem 0 e sem 5) · 8 · 7 = 448. Total: 504 + 448 = 952.</p>
+
+</div><div class="q"><p><b>5.07</b> <i>(aparelho: NÚCLEO DA AURORA)</i></p>
+<p>Para desligar o núcleo, uma comissão de 5 pessoas será escolhida entre 5 homens e 4 mulheres, com PELO MENOS 2 mulheres. Quantas comissões são possíveis?</p>
+
+<p>Alternativas: 80 · <b>105</b> · 106 · 126</p>
+<p><b>Resposta: 105</b> (dígito da senha: 5)</p>
+<p>Resolução: Total: C(9,5) = 126. Com 0 mulher: C(5,5) = 1. Com 1 mulher: C(4,1) · C(5,4) = 4 · 5 = 20. Pelo menos 2 mulheres: 126 − 1 − 20 = 105.</p>
+
+</div><div class="q"><p><b>5.08</b> <i>(aparelho: NÚCLEO DA AURORA)</i></p>
+<p>Quatro casais de engenheiros estão diante do núcleo. Uma comissão de 3 pessoas será formada sem que nenhum casal fique junto. Quantas comissões são possíveis?</p>
+
+<p>Alternativas: 8 · 24 · <b>32</b> · 56</p>
+<p><b>Resposta: 32</b> (dígito da senha: 2)</p>
+<p>Resolução: Escolha 3 dos 4 casais: C(4,3) = 4. De cada casal escolhido, 1 das 2 pessoas: 2 · 2 · 2 = 8. Total: 4 · 8 = 32. (Ou: C(8,3) − 4 · 6 = 56 − 24 = 32.)</p>
+
+</div><div class="q"><p><b>5.09</b> <i>(aparelho: NÚCLEO DA AURORA)</i></p>
+<p>A equipe final do núcleo terá 4 pessoas, escolhidas entre 6 homens e 5 mulheres, com pelo menos uma pessoa de cada sexo. Quantas equipes são possíveis?</p>
+
+<p>Alternativas: 150 · <b>310</b> · 325 · 330</p>
+<p><b>Resposta: 310</b> (dígito da senha: 0)</p>
+<p>Resolução: Total: C(11,4) = 330. Só homens: C(6,4) = 15. Só mulheres: C(5,4) = 5. Resposta: 330 − 15 − 5 = 310.</p>
+
+</div><div class="q"><p><b>5.10</b> <i>(aparelho: FIREWALL A)</i></p>
+<p>Para atacar o firewall A, será formada uma equipe de 4 pessoas entre 9 engenheiros: 1 líder e 3 membros comuns. Quantas equipes são possíveis?</p>
+
+<p>Alternativas: 126 · 252 · <b>504</b> · 3.024</p>
+<p><b>Resposta: 504</b> (dígito da senha: 4)</p>
+<p>Resolução: Líder: 9 opções. Membros comuns (sem ordem) entre os 8 restantes: C(8,3) = 56. Total: 9 · 56 = 504.</p>
+
+</div><div class="q"><p><b>5.11</b> <i>(aparelho: FIREWALL B)</i></p>
+<p>De 8 técnicos, 3 vão formar a equipe de backup (sem cargos). Entre os 5 que sobrarem, serão escolhidos um chefe e um vice para o firewall B. De quantas formas isso pode ser feito?</p>
+
+<p>Alternativas: 336 · 560 · <b>1.120</b> · 2.240</p>
+<p><b>Resposta: 1.120</b> (dígito da senha: 0)</p>
+<p>Resolução: Equipe de backup (sem ordem): C(8,3) = 56. Chefe e vice entre os 5 restantes (com ordem): A(5,2) = 20. Total: 56 · 20 = 1120.</p>
+
+</div><div class="q"><p><b>5.12</b> <i>(aparelho: FIREWALL C)</i></p>
+<p>Os 10 técnicos do firewall C serão divididos em 2 equipes de 5 pessoas. As equipes NÃO têm nome (trocar uma pela outra não muda a divisão). De quantas formas a divisão pode ser feita?</p>
+
+<p>Alternativas: 63 · 120 · <b>126</b> · 252</p>
+<p><b>Resposta: 126</b> (dígito da senha: 6)</p>
+<p>Resolução: Escolher uma equipe de 5 entre 10: C(10,5) = 252. Mas escolher a equipe X (e deixar Y com o resto) dá a mesma divisão que escolher Y, então cada divisão foi contada 2 vezes: 252 / 2 = 126.</p>
+
+</div><div class="q"><p><b>5.13</b> <i>(aparelho: NÚCLEO DA AURORA)</i></p>
+<p>A chave mestra do núcleo é formada por 2 letras distintas (entre as 26) seguidas de 3 algarismos distintos (de 0 a 9). Quantas chaves existem?</p>
+
+<p>Alternativas: 234.000 · <b>468.000</b> · 650.000 · 676.000</p>
+<p><b>Resposta: 468.000</b> (dígito da senha: 0)</p>
+<p>Resolução: Letras distintas (a ordem importa): A(26,2) = 26 · 25 = 650. Algarismos distintos: A(10,3) = 10 · 9 · 8 = 720. Total: 650 · 720 = 468000.</p>
+
+</div><div class="q"><p><b>5.14</b> <i>(aparelho: FIREWALL A)</i></p>
+<p>O firewall A aceita códigos de 4 algarismos DISTINTOS que sejam PARES e MAIORES que 5000. Quantos códigos são aceitos?</p>
+
+<p>Alternativas: 1.120 · 1.260 · <b>1.288</b> · 2.520</p>
+<p><b>Resposta: 1.288</b> (dígito da senha: 8)</p>
+<p>Resolução: Separe pela casa restrita (a última). Termina em 0: milhar 5 a 9 (5) · 8 · 7 = 280. Termina em 2 ou 4: milhar 5 a 9 (5 opções, sem conflito) · 8 · 7 = 280 cada, total 560. Termina em 6 ou 8: milhar tem 4 opções (o 6 ou o 8 já foi usado) · 8 · 7 = 224 cada, total 448. Soma: 280 + 560 + 448 = 1288.</p>
+
+</div><div class="q"><p><b>5.15</b> <i>(aparelho: FIREWALL B)</i></p>
+<p>Cada servidor do firewall B recebe uma etiqueta: 3 letras escolhidas entre A, B, C, D e E (podendo repetir), com pelo menos uma vogal (A ou E), seguidas de 2 algarismos distintos (de 0 a 9). Quantas etiquetas existem?</p>
+
+<p>Alternativas: 2.430 · <b>8.820</b> · 9.000 · 11.250</p>
+<p><b>Resposta: 8.820</b> (dígito da senha: 0)</p>
+<p>Resolução: Letras: total 5³ = 125; sem vogal (só B, C, D): 3³ = 27; com pelo menos uma vogal: 125 − 27 = 98. Algarismos distintos: A(10,2) = 10 · 9 = 90. Total: 98 · 90 = 8820.</p>
+
+</div><div class="q"><p><b>5.16</b> <i>(aparelho: FIREWALL C)</i></p>
+<p>Quatro casais de analistas vão se sentar em 8 cadeiras enfileiradas diante do firewall C, cada casal lado a lado (a ordem dentro do casal pode variar). De quantas formas isso pode ser feito?</p>
+
+<p>Alternativas: 48 · 192 · <b>384</b> · 40.320</p>
+<p><b>Resposta: 384</b> (dígito da senha: 4)</p>
+<p>Resolução: Cada casal vira um bloco: 4 blocos se permutam em 4! = 24 ordens. Dentro de cada bloco, 2 ordens possíveis: 2⁴ = 16. Total: 24 · 16 = 384.</p>
+
+</div><div class="q"><p><b>5.17</b> <i>(aparelho: NÚCLEO DA AURORA)</i></p>
+<p>O núcleo transmite pacotes de 8 bits (cada bit é 0 ou 1). Quantos pacotes têm exatamente três bits 1, sem dois bits 1 consecutivos?</p>
+
+<p>Alternativas: 15 · <b>20</b> · 30 · 56</p>
+<p><b>Resposta: 20</b> (dígito da senha: 0)</p>
+<p>Resolução: Coloque os 5 bits 0 em linha: eles criam 6 espaços (um antes, quatro entre eles e um depois). Os três 1 ficam em espaços diferentes, para não ficarem juntos: C(6,3) = 20.</p>
+
+</div><div class="q"><p><b>5.18</b> <i>(aparelho: FIREWALL A)</i></p>
+<p>A senha do firewall A tem 4 letras DISTINTAS escolhidas entre A, B, C, D, E e F, e precisa conter a letra A. Quantas senhas são possíveis?</p>
+
+<p>Alternativas: 120 · <b>240</b> · 300 · 360</p>
+<p><b>Resposta: 240</b> (dígito da senha: 0)</p>
+<p>Resolução: Use o complementar. Todas com letras distintas: A(6,4) = 6 · 5 · 4 · 3 = 360. Sem a letra A: A(5,4) = 5 · 4 · 3 · 2 = 120. Com A: 360 − 120 = 240.</p>
+
+</div><div class="q"><p><b>5.19</b> <i>(aparelho: FIREWALL B)</i></p>
+<p>A senha do firewall B é um anagrama da palavra SERVIDOR em que as vogais E, I e O aparecem juntas (em qualquer ordem). Quantas senhas são possíveis?</p>
+
+<p>Alternativas: 360 · <b>2.160</b> · 4.320 · 20.160</p>
+<p><b>Resposta: 2.160</b> (dígito da senha: 0)</p>
+<p>Resolução: Bloco das vogais + S, R, V, D, R = 6 elementos, com R repetida 2 vezes: 6! / 2! = 360. Ordem das vogais dentro do bloco: 3! = 6. Total: 360 · 6 = 2160.</p>
+
+</div><div class="q"><p><b>5.20</b> <i>(aparelho: NÚCLEO DA AURORA)</i></p>
+<p>O último código do núcleo tem 4 algarismos de 0 a 9 (podendo repetir), com EXATAMENTE dois algarismos 7. Quantos códigos existem?</p>
+
+<p>Alternativas: 81 · <b>486</b> · 600 · 1.458</p>
+<p><b>Resposta: 486</b> (dígito da senha: 6)</p>
+<p>Resolução: Escolha as 2 posições do 7: C(4,2) = 6. As outras 2 posições recebem qualquer algarismo, menos o 7: 9 · 9 = 81. Total: 6 · 81 = 486.</p></div>
+</body></html>
